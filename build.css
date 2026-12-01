@@ -1,5 +1,5 @@
 /* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.22 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.23 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -339,6 +339,20 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
 .ui-datepicker-calendar .available,.calendar_legend.available{background-color:var(--wsu-color--crimson);}
 .ui-datepicker-calendar .unavailable,.calendar_legend.unavailable{background-color:var(--wsu-color--gray-20);}
 .wsu-content .ui-datepicker-calendar .available a:link,.wsu-content .ui-datepicker-calendar .available a:visited,.ui-datepicker-calendar .available a{color:var(--wsu-color--white) !important;}
+
+/* STATUS ICONS IN SLATE'S CHECKLIST TABLES (3.0.23), e.g. the green
+   "Received" tick on /apply/status. Slate gives the icon its own 25px
+   column in a fixed-layout table (col style="width:25px"), sized for
+   Slate's 4px 5px cell padding. The 2.x bundle pads every cell 11px, so
+   the cell had 2.2px left for content, and the bundle's img
+   max-width:100% shrank the 16px icon to a 2.2px dot.
+   The icon cell gives up its side padding and centres the icon; the
+   icon keeps the 16px size Slate's markup asks for. margin:0 replaces
+   Slate's -4px, which was for its own shorter rows. Keyed on Slate's
+   own markup (a cell holding only a 16x16 img), so it covers every
+   checklist and forms table on the status page. */
+.wsu-content table.table > * > tr > td:has(> img[height="16"][width="16"]:only-child){padding-left:0;padding-right:0;text-align:center;}
+.wsu-content table.table > * > tr > td > img[height="16"][width="16"]{max-width:none;width:16px;height:16px;margin:0;vertical-align:middle;}
 
 /* ============ ACCESSIBILITY (AAA-oriented, structural only) ============
    No WDS colors are overridden here -- the design-system palette ships as-is

@@ -31,6 +31,13 @@
        tables, Slate's modal host, and the a11y safety net. Everything else is
        official.
 
+  WHAT CHANGED IN 3.0.23
+    · The status icons in Slate's checklist tables (the green "Received" tick
+      on /apply/status) are 16px again. Slate puts the icon in its own 25px
+      column; the design system's 11px cell padding left 2.2px for it, and
+      the icon shrank to a dot. The fix is one rule in build.css. In
+      build.xslt only the version number changes.
+
   WHAT CHANGED IN 3.0.22
     · The "(Required)" marker in a question label now looks like the one on
       wsu.edu's own forms (for example wsu.edu/digital-accessibility/questions):
@@ -265,7 +272,7 @@
      fw:* functions in this transform, e.g. fw:year() for the copyright year. -->
 <xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:fw="http://technolutions.com/framework" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" exclude-result-prefixes="xhtml fw">
   <!-- Release version — bump on every publish. Written into <head> (3.0.16). -->
-  <xsl:variable name="brandVersion" select="'3.0.22'" />
+  <xsl:variable name="brandVersion" select="'3.0.23'" />
   <!-- ============================================================
        SET THIS PER SECTION. Copy this file for a new section, change the
        one line below, done.
