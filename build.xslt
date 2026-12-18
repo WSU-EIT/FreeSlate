@@ -31,6 +31,21 @@
        tables, Slate's modal host, and the a11y safety net. Everything else is
        official.
 
+  WHAT CHANGED IN 3.0.29
+    · Tables with an "Add" link (Add Institution, Add Course) use the look of
+      the design system's "lines" table: thin lines between rows, no vertical
+      lines, no crimson bar. The link no longer looks like an empty entry.
+      Pointing at an entry shades the row light gray; Slate turned all of its
+      text red. Other tables keep the full grid. (3.0.28, not published, only
+      removed the vertical lines.) The rules are in build.css. In build.xslt
+      only the version changes.
+
+  WHAT CHANGED IN 3.0.27
+    · Date labels in popups (Dates Attended, Date of Graduation) match the
+      other labels. Slate labels date fields with different markup, which the
+      label rule for pages covers and popups missed. The rule is in build.css.
+      In build.xslt only the version changes.
+
   WHAT CHANGED IN 3.0.26
     · Popups never need to scroll sideways: every kind of field (drop-downs
       and file pickers too, not only text boxes) stops at the popup's right
@@ -299,7 +314,7 @@
      fw:* functions in this transform, e.g. fw:year() for the copyright year. -->
 <xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:fw="http://technolutions.com/framework" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" exclude-result-prefixes="xhtml fw">
   <!-- Release version — bump on every publish. Written into <head> (3.0.16). -->
-  <xsl:variable name="brandVersion" select="'3.0.26'" />
+  <xsl:variable name="brandVersion" select="'3.0.29'" />
   <!-- ============================================================
        SET THIS PER SECTION. Copy this file for a new section, change the
        one line below, done.

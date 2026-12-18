@@ -2,14 +2,14 @@
 
 Tools for making Slate (Technolutions) pages at Washington State University look and behave like the WSU Web Design System 2.x. Everything here is deterministic: no AI runs in any of these files, and every change the cleaner makes is listed with the rule that made it.
 
-Build of 2026-11-16, source commit `9558d4b` on the `html-cleaner` branch. Branding files updated to 3.0.26 on 2026-12-18 directly in this repository; carry that change into the source before the next build.
+Build of 2026-11-16, source commit `9558d4b` on the `html-cleaner` branch. Branding files updated to 3.0.29 on 2026-12-18 directly in this repository; carry that change into the source before the next build.
 
 ## The files
 
 | File | What it is | How to use it |
 |---|---|---|
 | `FreeSlate.html` | The whole tool in one self-contained page: the Slate HTML Cleaner, the bookmark builder, and all the documentation. | Download it and open it in any browser. Nothing you paste leaves the page. |
-| `build.xslt` | Slate Branding Editor template, version 3.0.26. | Paste into the Branding Editor's `build.xslt`. |
+| `build.xslt` | Slate Branding Editor template, version 3.0.29. | Paste into the Branding Editor's `build.xslt`. |
 | `build.css` | The stylesheet that goes with it. Slate serves it as `/shared/build.css`. | Paste into the Branding Editor's `build.css`. |
 | `install.html` | The "WSU tools" bookmark with the standard settings. | Open it and drag the link to your bookmarks bar. |
 | `source/` | The source: C# cleaner, tests, samples, the JavaScript port, the bookmark code, the build scripts, the evidence scripts and research notes. | Only needed to change or rebuild the tools. |
@@ -24,11 +24,11 @@ Four pages: **Clean HTML** (the cleaner, with a Three panes or Device check view
 
 ## build.xslt and build.css
 
-`build.xslt` links `/shared/build.css?v=3.0.26` at the end of `<head>`, so it loads after Slate's own stylesheets. Deploy in this order:
+`build.xslt` links `/shared/build.css?v=3.0.29` at the end of `<head>`, so it loads after Slate's own stylesheets. Deploy in this order:
 
 1. Branding Editor, `build.css`: paste, **Save**, then **Publish Changes**.
 2. Branding Editor, `build.xslt`: paste, **Save**, then **Publish Changes**.
-3. View the source of a public page. It should show `WSU build.xslt 3.0.26` and `/shared/build.css?v=3.0.26`.
+3. View the source of a public page. It should show `WSU build.xslt 3.0.29` and `/shared/build.css?v=3.0.29`.
 
 When `build.css` changes, raise `brandVersion` in `build.xslt` as well. Slate caches `/shared/` files for 24 hours, and published branding can take a while to reach a signed-in session. A hard refresh helps.
 

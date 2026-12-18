@@ -1,5 +1,5 @@
 /* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.26 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.29 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -311,6 +311,13 @@ html :where(.wsu-content) a.wsu-button{color:var(--wsu-color--white);}
 .dialog_host .dialog div.content{overflow-wrap:break-word;}
 .dialog_host .form_p > .form_label,.dialog_host .form_responses{overflow-wrap:anywhere;}
 
+/* DATE LABELS IN POPUPS (3.0.27), e.g. Dates Attended and Date of Graduation.
+   Slate labels a group of fields (month + year) with a div inside a fieldset,
+   not a label element, and the design system only styles real labels, so
+   these were larger and lighter than the rest. Same values as "Group question
+   labels" below, which covers pages but not popups. */
+.dialog_host .form_question fieldset > .form_label{font-size:.875rem;font-weight:600;line-height:1.5;}
+
 /* SIDE-BY-SIDE FIELDS IN POPUPS (3.0.24), e.g. GPA Scale and its hint in
    Add All Institutions. Slate puts the field in a floated column (45%
    wide) with the usual 150px label. The design system's larger text box
@@ -411,6 +418,24 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
    checklist and forms table on the status page. */
 .wsu-content table.table > * > tr > td:has(> img[height="16"][width="16"]:only-child){padding-left:0;padding-right:0;text-align:center;}
 .wsu-content table.table > * > tr > td > img[height="16"][width="16"]{max-width:none;width:16px;height:16px;margin:0;vertical-align:middle;}
+
+/* TABLES WITH AN "ADD" LINK (3.0.29), e.g. Add Institution and Add Course on
+   Educational Background. Slate puts the link in a row of its own between the
+   headings and the entries, and the design system's grid boxed that row in,
+   so it looked like an empty entry. These tables use the look of the design
+   system's own "lines" table (.wsu-table--style-lines: thin gray lines between
+   rows, no vertical lines, no crimson bar), which is also how the 1.x site
+   looks. Written here rather than added as a class in build.xslt, so it also
+   holds when Slate redraws the table after a popup is saved. Keyed on Slate's
+   own class for the link (widget_add); every other table keeps the full grid. */
+.wsu-content table:has(a.widget_add){border-top:1px solid var(--wsu-color--gray-15);}
+.wsu-content table:has(a.widget_add) > * > tr > th,.wsu-content table:has(a.widget_add) > * > tr > td{border:0;border-bottom:1px solid var(--wsu-color--gray-15);}
+/* Mouse or keyboard on an entry: Slate turns every word in the row red, which
+   reads as an error. The row gets the design system's light gray instead, and
+   only its link is crimson and underlined. !important because Slate's is. */
+.wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td{background-color:var(--wsu-color--gray-5);}
+.wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td,.wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td *{color:var(--wsu-color--gray-85) !important;}
+.wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td a{color:var(--wsu-color--crimson) !important;text-decoration:underline;}
 
 /* ============ ACCESSIBILITY (AAA-oriented, structural only) ============
    No WDS colors are overridden here -- the design-system palette ships as-is
