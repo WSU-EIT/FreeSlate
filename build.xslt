@@ -31,6 +31,19 @@
        tables, Slate's modal host, and the a11y safety net. Everything else is
        official.
 
+  WHAT CHANGED IN 3.0.24
+    · Popups that hold a form (Mailing Address, Add All Institutions) were
+      cut off on the right. Slate lays them out about 650px wide and
+      build.css capped every popup at 560px. They now get the width Slate
+      gives them; text-only popups keep the cap.
+    · Popups get the design system's spacing. The padding rules in build.css
+      used class names Slate doesn't have, so they never applied.
+    · Long popups show their scroll bar (it was in the cut-off part), and the
+      title and Save button stay in view while the middle scrolls, also
+      when the page is zoomed in. The page header no longer covers them.
+    · The GPA Scale box lines up with the fields above it.
+      All of these are in build.css. In build.xslt only the version changes.
+
   WHAT CHANGED IN 3.0.23
     · The status icons in Slate's checklist tables (the green "Received" tick
       on /apply/status) are 16px again. Slate puts the icon in its own 25px
@@ -272,7 +285,7 @@
      fw:* functions in this transform, e.g. fw:year() for the copyright year. -->
 <xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:fw="http://technolutions.com/framework" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" exclude-result-prefixes="xhtml fw">
   <!-- Release version — bump on every publish. Written into <head> (3.0.16). -->
-  <xsl:variable name="brandVersion" select="'3.0.23'" />
+  <xsl:variable name="brandVersion" select="'3.0.24'" />
   <!-- ============================================================
        SET THIS PER SECTION. Copy this file for a new section, change the
        one line below, done.
