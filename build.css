@@ -1,5 +1,5 @@
 /* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.25 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.26 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -245,8 +245,7 @@ html :where(.wsu-content) a.wsu-button{color:var(--wsu-color--white);}
    above cut off their right side, and Slate's overflow:hidden meant
    nothing showed that it was missing. They may now grow to the width
    Slate gives them, up to the window. Text-only popups ("More Info")
-   keep the 560px cap. On a narrow window the inner boxes shrink to fit,
-   and anything that still can't fit scrolls sideways. */
+   keep the 560px cap. On a narrow window the inner boxes shrink to fit. */
 .dialog_host:has(input:not([type="hidden"]),select,textarea,table,iframe){max-width:calc(100vw - 2rem);}
 .dialog_host .dialog > *,.dialog_host .dialog form,.dialog_host .dialog div.content{max-width:100%;box-sizing:border-box;}
 
@@ -269,7 +268,7 @@ html :where(.wsu-content) a.wsu-button{color:var(--wsu-color--white);}
 /* 3.0.25: content-box, so the padding is added to the height Slate sets
    instead of taken out of it. 3.0.24 took it out, which gave short popups
    (Application Details) a scroll bar they didn't need. */
-.dialog_host .dialog div.content{box-sizing:content-box;max-width:calc(100% - 3rem);padding:1.125rem 1.5rem;overflow-x:auto;}
+.dialog_host .dialog div.content{box-sizing:content-box;max-width:calc(100% - 3rem);padding:1.125rem 1.5rem;overflow-x:hidden;}
 /* Long popups scroll in their middle part only, so the title, the X and the
    Save button stay in view. 11.75rem is the height of the header, the
    button bar, the crimson top border and the content's own padding; the
@@ -300,13 +299,17 @@ html :where(.wsu-content) a.wsu-button{color:var(--wsu-color--white);}
 /* Prev / Next links in a popup's title bar: normal text size, clear of the X. */
 .dialog_host .dialog .header .dialog_navigation_links{font-size:1rem;margin-right:.6875rem;}
 
-/* EVEN SPACE LEFT AND RIGHT IN POPUPS (3.0.25), e.g. Street and City in
-   Mailing Address. Browsers size a text box from its font, and on Windows
-   these came out wide enough to push Slate's layout table into the popup's
-   right padding. A box now stops at the padding: it fills the column, but
-   never grows past its own normal width, so short ones stay short. */
-.dialog_host .form_layout_table .form_responses > textarea,
-.dialog_host .form_layout_table .form_responses > input:is([type="text"],[type="email"],[type="tel"],[type="url"],[type="number"],:not([type])){width:100%;max-width:max-content;}
+/* POPUPS NEVER SCROLL SIDEWAYS (3.0.26). Browsers size a field from its font,
+   and on Windows Street, City and Institution came out wide enough to push
+   Slate's layout table past the popup's right padding. Every field now
+   fills its column but never grows past its own normal width, so wide ones
+   stop at the padding and short ones stay short. Fields Slate already sets
+   to a width of their own are only kept from being wider than the popup.
+   Long words and web addresses wrap. Sideways scrolling is off. (3.0.25 did this for text boxes only.) */
+.dialog_host .form_question :is(select,textarea,input:not([type="checkbox"],[type="radio"],[type="button"],[type="submit"],[type="reset"],[type="image"])):not(.expanded,[style*="width"]){width:100%;max-width:max-content;}
+.dialog_host .dialog div.content :is(img,iframe,video){max-width:100%;}
+.dialog_host .dialog div.content{overflow-wrap:break-word;}
+.dialog_host .form_p > .form_label,.dialog_host .form_responses{overflow-wrap:anywhere;}
 
 /* SIDE-BY-SIDE FIELDS IN POPUPS (3.0.24), e.g. GPA Scale and its hint in
    Add All Institutions. Slate puts the field in a floated column (45%
