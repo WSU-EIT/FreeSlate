@@ -1,5 +1,5 @@
 /* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.24 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.25 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -19,7 +19,7 @@
      away. Without the bump, people who visited recently can see the old
      styles for up to a day (Slate lets browsers keep /shared/ files 24 hours).
 
-   WHAT IS IN HERE
+   WHAT IS IN HERE/Users/pepkad/repo/FreeSlate/build.xslt
      1. The palette: every colour this file uses, each defined once, named
         after its official source. It is the ONLY place a colour value is
         written. Everything below it says var(--name).
@@ -266,23 +266,48 @@ html :where(.wsu-content) a.wsu-button{color:var(--wsu-color--white);}
   line-height:1.5;
   border-bottom:1px solid var(--wsu-color--gray-10);
 }
-.dialog_host .dialog div.content{padding:1.125rem 1.5rem;overflow-x:auto;}
+/* 3.0.25: content-box, so the padding is added to the height Slate sets
+   instead of taken out of it. 3.0.24 took it out, which gave short popups
+   (Application Details) a scroll bar they didn't need. */
+.dialog_host .dialog div.content{box-sizing:content-box;max-width:calc(100% - 3rem);padding:1.125rem 1.5rem;overflow-x:auto;}
 /* Long popups scroll in their middle part only, so the title, the X and the
-   Save button stay in view. 9.5rem is the height of the header, the button
-   bar and the crimson top border; the rest is .dialog_host's max-height. */
-.dialog_host .dialog div.content{max-height:calc(min(80vh,100vh - 4rem) - 9.5rem);}
+   Save button stay in view. 11.75rem is the height of the header, the
+   button bar, the crimson top border and the content's own padding; the
+   rest is .dialog_host's max-height. */
+.dialog_host .dialog div.content{max-height:calc(min(80vh,100vh - 4rem) - 11.75rem);}
 .dialog_host .dialog div.action{padding:1.125rem 1.5rem;background:var(--wsu-color--gray-0);}
 .dialog_host .dialog div.action button{margin-right:.6875rem;}
 /* Short windows: laptops, and any page zoomed to 150% or more. The popup
    uses nearly the full height and its title and button bars get tighter
    (.6875rem, $wsu-spacing--xxsmall), so the fields keep as much room as
-   possible. 8.75rem is those two bars, the top border and the 1rem margin. */
+   possible. 11rem is those two bars, the top border, the content's own
+   padding and the 1rem margin. */
 @media (max-height:640px){
   .dialog_host{max-height:calc(100vh - 1rem);}
   .dialog_host .dialog .header{padding-top:.6875rem;padding-bottom:.6875rem;}
-  .dialog_host .dialog div.content{max-height:max(5rem,100vh - 8.75rem);}
+  .dialog_host .dialog div.content{max-height:max(5rem,100vh - 11rem);}
   .dialog_host .dialog div.action{padding-top:.6875rem;padding-bottom:.6875rem;}
 }
+/* TABLES IN POPUPS (3.0.25), e.g. Application Details. The design system
+   draws a crimson bar and a full grid on every table. Tables on pages keep
+   that look; in Slate's popups they go back to Slate's plain style. Slate's
+   own thin line between rows, on its data tables, still shows because its
+   rule is more specific than this one. The 2.25rem table margin goes too,
+   since the popup has its own padding. */
+.dialog_host table{border:0;margin-bottom:0;}
+.dialog_host table th,.dialog_host table td{border:0;}
+
+/* Prev / Next links in a popup's title bar: normal text size, clear of the X. */
+.dialog_host .dialog .header .dialog_navigation_links{font-size:1rem;margin-right:.6875rem;}
+
+/* EVEN SPACE LEFT AND RIGHT IN POPUPS (3.0.25), e.g. Street and City in
+   Mailing Address. Browsers size a text box from its font, and on Windows
+   these came out wide enough to push Slate's layout table into the popup's
+   right padding. A box now stops at the padding: it fills the column, but
+   never grows past its own normal width, so short ones stay short. */
+.dialog_host .form_layout_table .form_responses > textarea,
+.dialog_host .form_layout_table .form_responses > input:is([type="text"],[type="email"],[type="tel"],[type="url"],[type="number"],:not([type])){width:100%;max-width:max-content;}
+
 /* SIDE-BY-SIDE FIELDS IN POPUPS (3.0.24), e.g. GPA Scale and its hint in
    Add All Institutions. Slate puts the field in a floated column (45%
    wide) with the usual 150px label. The design system's larger text box

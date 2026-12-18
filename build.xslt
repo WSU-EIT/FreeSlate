@@ -31,6 +31,14 @@
        tables, Slate's modal host, and the a11y safety net. Everything else is
        official.
 
+  WHAT CHANGED IN 3.0.25
+    · Tables in popups (Application Details) lose the design system's crimson
+      bar and grid lines. Tables on pages keep them.
+    · Wide fields (Street, City) stop at the popup's right padding on Windows,
+      so the space is even on both sides.
+    · Short popups no longer get a scroll bar they don't need (from 3.0.24).
+      All of these are in build.css. In build.xslt only the version changes.
+
   WHAT CHANGED IN 3.0.24
     · Popups that hold a form (Mailing Address, Add All Institutions) were
       cut off on the right. Slate lays them out about 650px wide and
@@ -285,7 +293,7 @@
      fw:* functions in this transform, e.g. fw:year() for the copyright year. -->
 <xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:fw="http://technolutions.com/framework" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" exclude-result-prefixes="xhtml fw">
   <!-- Release version — bump on every publish. Written into <head> (3.0.16). -->
-  <xsl:variable name="brandVersion" select="'3.0.24'" />
+  <xsl:variable name="brandVersion" select="'3.0.25'" />
   <!-- ============================================================
        SET THIS PER SECTION. Copy this file for a new section, change the
        one line below, done.
