@@ -31,6 +31,12 @@
        tables, Slate's modal host, and the a11y safety net. Everything else is
        official.
 
+  WHAT CHANGED IN 3.0.33
+    · Letters with a tail (the g in Washington) are no longer cut off in
+      drop-downs. That came from the new drop-down height, published with
+      3.0.32. The rule is in build.css. In build.xslt only the version
+      changes.
+
   WHAT CHANGED IN 3.0.32
     · Space between buttons (Submit Application and Save for Later on
       /apply/review), side by side and when they stack on a phone.
@@ -336,7 +342,7 @@
      fw:* functions in this transform, e.g. fw:year() for the copyright year. -->
 <xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:fw="http://technolutions.com/framework" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" exclude-result-prefixes="xhtml fw">
   <!-- Release version — bump on every publish. Written into <head> (3.0.16). -->
-  <xsl:variable name="brandVersion" select="'3.0.32'" />
+  <xsl:variable name="brandVersion" select="'3.0.33'" />
   <!-- ============================================================
        SET THIS PER SECTION. Copy this file for a new section, change the
        one line below, done.

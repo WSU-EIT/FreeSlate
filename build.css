@@ -1,5 +1,5 @@
 /* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.32 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.33 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -444,8 +444,10 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
    Profile. Same font and padding, but browsers give a drop-down a taller
    line of text and ignore line-height on it, so it came out 59px next to a
    56.4px text box. The height is spelled out instead: the design system's
-   1.125rem padding twice, the text box's 1.15 line and the two borders. */
-.wsu-content .form_question select:not([multiple]),.dialog_host .form_question select:not([multiple]){height:calc(2.25rem + 1.15em + 2px);}
+   1.125rem padding twice, the text box's 1.15 line and the two borders.
+   3.0.33: .9375rem of padding above and below, inside that same height, so
+   the taller line fits; with 1.125rem the tail of a "g" was cut off. */
+.wsu-content .form_question select:not([multiple]),.dialog_host .form_question select:not([multiple]){height:calc(2.25rem + 1.15em + 2px);padding-top:.9375rem;padding-bottom:.9375rem;}
 /* Questions set side by side in Slate (two at 50%) had no space between them.
    1.125rem is $wsu-spacing--small. Phones stack them, so not there. */
 @media (min-width:737px){
