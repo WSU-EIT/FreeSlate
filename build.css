@@ -1,5 +1,5 @@
 /* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.29 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.32 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -133,6 +133,7 @@
   --fw-success-accent:var(--slate-default--success-accent);          /* success border */
   --fw-success-background:var(--slate-default--success-background);  /* success background */
   --fw-error-background:var(--wsu-color--crimson-accent);    /* required/invalid question highlight after submit (body text on it is AAA) */
+  --fw-warning-text:var(--wsu-color--gray-85);               /* warning text, e.g. the links on /apply/review (3.0.32). Slate's default orange is 1.97:1 on white */
   --fw-warning-accent:var(--wsu-spine--yellow);              /* warning border */
   --fw-warning-background:var(--slate-default--warning-background);  /* warning background */
   --fw-datepicker-text:var(--wsu-color--gray-70);            /* datepicker day/month text */
@@ -325,12 +326,14 @@ html :where(.wsu-content) a.wsu-button{color:var(--wsu-color--white);}
    above it. The label keeps Slate's 150px and the box takes what is left. */
 .dialog_host .form_question.form_layout_table[style*="float"] > .form_label{min-width:150px;}
 .dialog_host .form_question.form_layout_table[style*="float"] > .form_responses > input[type="text"]{width:100%;}
-/* KEEP THE PAGE HEADER BEHIND POPUPS (3.0.24). The design system puts
+/* KEEP THE PAGE HEADER AND FOOTER BEHIND POPUPS (3.0.24). The design system puts
    both header bars at z-index 1030 and Slate opens popups at 1000, so on a
    short or zoomed window the header covered the popup's title and X.
    The header moves down, not the popup up: Slate places its autosuggest
-   and date lists just above 1000, and they must stay on top of the popup. */
-.wsu-header-unit,.wsu-header-global--style-system{z-index:990;}
+   and date lists just above 1000, and they must stay on top of the popup.
+   3.0.30: the footer too (1020). Near the end of a page it covered the
+   popup's buttons. */
+.wsu-header-unit,.wsu-header-global--style-system,.wsu-footer-global{z-index:990;}
 /* The Close button was clipping its own label. */
 .dialog_host button{line-height:1.5;padding:.625rem 1.5rem;}
 
@@ -436,6 +439,43 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
 .wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td{background-color:var(--wsu-color--gray-5);}
 .wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td,.wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td *{color:var(--wsu-color--gray-85) !important;}
 .wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td a{color:var(--wsu-color--crimson) !important;text-decoration:underline;}
+
+/* DROP-DOWNS AS TALL AS TEXT BOXES (3.0.30), e.g. Suffix beside Last name on
+   Profile. Same font and padding, but browsers give a drop-down a taller
+   line of text and ignore line-height on it, so it came out 59px next to a
+   56.4px text box. The height is spelled out instead: the design system's
+   1.125rem padding twice, the text box's 1.15 line and the two borders. */
+.wsu-content .form_question select:not([multiple]),.dialog_host .form_question select:not([multiple]){height:calc(2.25rem + 1.15em + 2px);}
+/* Questions set side by side in Slate (two at 50%) had no space between them.
+   1.125rem is $wsu-spacing--small. Phones stack them, so not there. */
+@media (min-width:737px){
+  .wsu-content .form_question.form_layout_stacked[style*="float: left"]:not([style*="100%"]){box-sizing:border-box;padding-right:1.125rem;}
+}
+
+/* ADMISSION COUNSELOR BOX on /apply/status (3.0.31). The portal's own CSS sets
+   every cell's padding to 0 and then indents only p and h2, but the box's
+   title is an h3, so the title, photo and name sat on the edge of the dark
+   box. The box gets one margin for everything instead: 1.5rem and .6875rem
+   are $wsu-spacing--medium and --xxsmall; the 3rem at the bottom is the
+   portal's own, for the cut corner. !important because the portal's is. */
+.wsu-content .wsu-fc-portal-admissions-counselor{padding:1.5rem 1.5rem 3rem;}
+.wsu-content .wsu-fc-portal-admissions-counselor p{margin-left:0 !important;margin-right:0 !important;}
+.wsu-content .wsu-fc-portal-admissions-counselor img{display:block;margin-bottom:.6875rem;}
+/* SOCIAL ICONS on the same page (3.0.31). They are laid out with tables that
+   Slate doesn't mark as layout, so the design system drew its crimson bar and
+   grid around every icon. Keyed on the class the portal gives them. */
+.wsu-content table.socialshare-innertable,.wsu-content table:has(> tbody > tr > td > table.socialshare-innertable){border:0;margin-bottom:0;}
+.wsu-content table.socialshare-innertable > tbody > tr > td,.wsu-content table:has(> tbody > tr > td > table.socialshare-innertable) > tbody > tr > td{border:0;}
+
+/* SPACE BETWEEN BUTTONS (3.0.32), e.g. Submit Application and Save for Later
+   on /apply/review. Slate puts 10px between them, but the reset the design
+   system loads sets every button's margin to 0, so they touched, and on
+   phones they stacked with no space. 1.125rem is $wsu-spacing--small. */
+.wsu-content div.action{display:flex;flex-wrap:wrap;gap:1.125rem;}
+/* "ADD ANOTHER" GROUPS (3.0.32), e.g. Add Former Name on Profile. Slate lays
+   these out with a table it doesn't mark as layout, so the design system
+   boxed the link in with its crimson bar and lines. */
+.wsu-content table[id^="replicate_table"],.wsu-content table[id^="replicate_table"] > * > tr > th,.wsu-content table[id^="replicate_table"] > * > tr > td{border:0;}
 
 /* ============ ACCESSIBILITY (AAA-oriented, structural only) ============
    No WDS colors are overridden here -- the design-system palette ships as-is

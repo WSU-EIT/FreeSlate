@@ -512,7 +512,7 @@ h2.phead,.phead h2{margin:0;font:inherit;letter-spacing:inherit;text-transform:i
 <main id="pg-X" class="page" hidden aria-labelledby="pg-X-h" tabindex="-1">
 <div class="wrap">
   <h2 id="pg-X-h">XSLT &amp; CSS</h2>
-  <p class="lead">Two files in Slate’s Branding Editor make Slate pages look like WSU. <code>build.css</code> holds the styles. <code>build.xslt</code> builds the page around them. This is version <b>3.0.29</b>.</p>
+  <p class="lead">Two files in Slate’s Branding Editor make Slate pages look like WSU. <code>build.css</code> holds the styles. <code>build.xslt</code> builds the page around them. This is version <b>3.0.32</b>.</p>
 
   <section aria-labelledby="bx-get">
     <h3 id="bx-get">1. Get the files</h3>
@@ -530,7 +530,7 @@ h2.phead,.phead h2{margin:0;font:inherit;letter-spacing:inherit;text-transform:i
     <p class="status" id="br-status-zip" role="status"></p>
     <p class="hint">In the claude.ai viewer the Download buttons save a .zip. Copy works everywhere.</p>
     <textarea id="br-file-css" hidden readonly aria-hidden="true">/* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.29 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.32 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -664,6 +664,7 @@ h2.phead,.phead h2{margin:0;font:inherit;letter-spacing:inherit;text-transform:i
   --fw-success-accent:var(--slate-default--success-accent);          /* success border */
   --fw-success-background:var(--slate-default--success-background);  /* success background */
   --fw-error-background:var(--wsu-color--crimson-accent);    /* required/invalid question highlight after submit (body text on it is AAA) */
+  --fw-warning-text:var(--wsu-color--gray-85);               /* warning text, e.g. the links on /apply/review (3.0.32). Slate's default orange is 1.97:1 on white */
   --fw-warning-accent:var(--wsu-spine--yellow);              /* warning border */
   --fw-warning-background:var(--slate-default--warning-background);  /* warning background */
   --fw-datepicker-text:var(--wsu-color--gray-70);            /* datepicker day/month text */
@@ -856,12 +857,14 @@ html :where(.wsu-content) a.wsu-button{color:var(--wsu-color--white);}
    above it. The label keeps Slate's 150px and the box takes what is left. */
 .dialog_host .form_question.form_layout_table[style*="float"] &gt; .form_label{min-width:150px;}
 .dialog_host .form_question.form_layout_table[style*="float"] &gt; .form_responses &gt; input[type="text"]{width:100%;}
-/* KEEP THE PAGE HEADER BEHIND POPUPS (3.0.24). The design system puts
+/* KEEP THE PAGE HEADER AND FOOTER BEHIND POPUPS (3.0.24). The design system puts
    both header bars at z-index 1030 and Slate opens popups at 1000, so on a
    short or zoomed window the header covered the popup's title and X.
    The header moves down, not the popup up: Slate places its autosuggest
-   and date lists just above 1000, and they must stay on top of the popup. */
-.wsu-header-unit,.wsu-header-global--style-system{z-index:990;}
+   and date lists just above 1000, and they must stay on top of the popup.
+   3.0.30: the footer too (1020). Near the end of a page it covered the
+   popup's buttons. */
+.wsu-header-unit,.wsu-header-global--style-system,.wsu-footer-global{z-index:990;}
 /* The Close button was clipping its own label. */
 .dialog_host button{line-height:1.5;padding:.625rem 1.5rem;}
 
@@ -968,6 +971,43 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
 .wsu-content table:has(a.widget_add) &gt; tbody &gt; tr:is(.hover,:focus-within) &gt; td,.wsu-content table:has(a.widget_add) &gt; tbody &gt; tr:is(.hover,:focus-within) &gt; td *{color:var(--wsu-color--gray-85) !important;}
 .wsu-content table:has(a.widget_add) &gt; tbody &gt; tr:is(.hover,:focus-within) &gt; td a{color:var(--wsu-color--crimson) !important;text-decoration:underline;}
 
+/* DROP-DOWNS AS TALL AS TEXT BOXES (3.0.30), e.g. Suffix beside Last name on
+   Profile. Same font and padding, but browsers give a drop-down a taller
+   line of text and ignore line-height on it, so it came out 59px next to a
+   56.4px text box. The height is spelled out instead: the design system's
+   1.125rem padding twice, the text box's 1.15 line and the two borders. */
+.wsu-content .form_question select:not([multiple]),.dialog_host .form_question select:not([multiple]){height:calc(2.25rem + 1.15em + 2px);}
+/* Questions set side by side in Slate (two at 50%) had no space between them.
+   1.125rem is $wsu-spacing--small. Phones stack them, so not there. */
+@media (min-width:737px){
+  .wsu-content .form_question.form_layout_stacked[style*="float: left"]:not([style*="100%"]){box-sizing:border-box;padding-right:1.125rem;}
+}
+
+/* ADMISSION COUNSELOR BOX on /apply/status (3.0.31). The portal's own CSS sets
+   every cell's padding to 0 and then indents only p and h2, but the box's
+   title is an h3, so the title, photo and name sat on the edge of the dark
+   box. The box gets one margin for everything instead: 1.5rem and .6875rem
+   are $wsu-spacing--medium and --xxsmall; the 3rem at the bottom is the
+   portal's own, for the cut corner. !important because the portal's is. */
+.wsu-content .wsu-fc-portal-admissions-counselor{padding:1.5rem 1.5rem 3rem;}
+.wsu-content .wsu-fc-portal-admissions-counselor p{margin-left:0 !important;margin-right:0 !important;}
+.wsu-content .wsu-fc-portal-admissions-counselor img{display:block;margin-bottom:.6875rem;}
+/* SOCIAL ICONS on the same page (3.0.31). They are laid out with tables that
+   Slate doesn't mark as layout, so the design system drew its crimson bar and
+   grid around every icon. Keyed on the class the portal gives them. */
+.wsu-content table.socialshare-innertable,.wsu-content table:has(&gt; tbody &gt; tr &gt; td &gt; table.socialshare-innertable){border:0;margin-bottom:0;}
+.wsu-content table.socialshare-innertable &gt; tbody &gt; tr &gt; td,.wsu-content table:has(&gt; tbody &gt; tr &gt; td &gt; table.socialshare-innertable) &gt; tbody &gt; tr &gt; td{border:0;}
+
+/* SPACE BETWEEN BUTTONS (3.0.32), e.g. Submit Application and Save for Later
+   on /apply/review. Slate puts 10px between them, but the reset the design
+   system loads sets every button's margin to 0, so they touched, and on
+   phones they stacked with no space. 1.125rem is $wsu-spacing--small. */
+.wsu-content div.action{display:flex;flex-wrap:wrap;gap:1.125rem;}
+/* "ADD ANOTHER" GROUPS (3.0.32), e.g. Add Former Name on Profile. Slate lays
+   these out with a table it doesn't mark as layout, so the design system
+   boxed the link in with its crimson bar and lines. */
+.wsu-content table[id^="replicate_table"],.wsu-content table[id^="replicate_table"] &gt; * &gt; tr &gt; th,.wsu-content table[id^="replicate_table"] &gt; * &gt; tr &gt; td{border:0;}
+
 /* ============ ACCESSIBILITY (AAA-oriented, structural only) ============
    No WDS colors are overridden here -- the design-system palette ships as-is
    (per WSU standards). These rules are semantics/visibility helpers only;
@@ -1026,6 +1066,28 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
     3. A SHORT LIST OF CUSTOM RULES. Required-field marking, Slate's layout
        tables, Slate's modal host, and the a11y safety net. Everything else is
        official.
+
+  WHAT CHANGED IN 3.0.32
+    · Space between buttons (Submit Application and Save for Later on
+      /apply/review), side by side and when they stack on a phone.
+    · The warning links on /apply/review are dark gray. Slate's default orange
+      was 1.97:1 on white; AA needs 4.5:1.
+    · The Add Former Name box on Profile loses the design system's table lines.
+      All of these are in build.css. In build.xslt only the version changes.
+
+  WHAT CHANGED IN 3.0.31
+    · /apply/status: the title, photo and name in the Admission Counselor box
+      no longer sit on its edge, and the social icons lose the design system's
+      table lines. The rules are in build.css. In build.xslt only the version
+      changes.
+
+  WHAT CHANGED IN 3.0.30
+    · The page footer no longer covers the bottom of a popup (its buttons)
+      when the page is scrolled to the end. Same cause and fix as the header
+      in 3.0.24.
+    · Drop-downs are as tall as text boxes (Suffix beside Last name), and
+      questions set side by side have space between them.
+      All of these are in build.css. In build.xslt only the version changes.
 
   WHAT CHANGED IN 3.0.29
     · Tables with an "Add" link (Add Institution, Add Course) use the look of
@@ -1310,7 +1372,7 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
      fw:* functions in this transform, e.g. fw:year() for the copyright year. --&gt;
 &lt;xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:fw="http://technolutions.com/framework" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" exclude-result-prefixes="xhtml fw"&gt;
   &lt;!-- Release version — bump on every publish. Written into &lt;head&gt; (3.0.16). --&gt;
-  &lt;xsl:variable name="brandVersion" select="'3.0.29'" /&gt;
+  &lt;xsl:variable name="brandVersion" select="'3.0.32'" /&gt;
   &lt;!-- ============================================================
        SET THIS PER SECTION. Copy this file for a new section, change the
        one line below, done.
@@ -1799,16 +1861,19 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
     <ol>
       <li>Branding Editor, <code>build.css</code>: paste, <b>Save</b>, <b>Publish Changes</b>.</li>
       <li>Branding Editor, <code>build.xslt</code>: paste, <b>Save</b>, <b>Publish Changes</b>.</li>
-      <li>View Source on a test page. It should show <code>WSU build.xslt 3.0.29</code> and <code>/shared/build.css?v=3.0.29</code>.</li>
+      <li>View Source on a test page. It should show <code>WSU build.xslt 3.0.32</code> and <code>/shared/build.css?v=3.0.32</code>.</li>
     </ol>
     <p class="hint">Always build.css first. To undo, paste the previous build.xslt back.</p>
   </section>
 
   <section aria-labelledby="bx-new">
-    <h3 id="bx-new">What changed in 3.0.29</h3>
+    <h3 id="bx-new">What changed in 3.0.32</h3>
     <p>Popups that hold a form (Mailing Address, Add All Institutions, Application Details) work properly again. All of it is in build.css.</p>
     <ul>
-      <li>New in 3.0.29: tables with an Add link (Add Institution) use the design system’s “lines” look, so the link no longer looks like an empty entry, and pointing at an entry shades the row instead of turning its text red.</li>
+      <li>New in 3.0.32: space between buttons, readable warning links on the Review page, and no lines around Add Former Name.</li>
+      <li>The Admission Counselor box and the social icons on the status page.</li>
+      <li>The page footer no longer covers a popup’s buttons, and drop-downs are as tall as text boxes.</li>
+      <li>Tables with an Add link (Add Institution) use the design system’s “lines” look, so the link no longer looks like an empty entry, and pointing at an entry shades the row instead of turning its text red.</li>
       <li>Nothing is cut off on the right, and the scroll bar and the X show.</li>
       <li>The title and the Save button stay in view when the page is zoomed in.</li>
       <li>The design system’s spacing, even on both sides, also on Windows.</li>
@@ -1931,7 +1996,7 @@ page structure    branding/build.xslt → render the six test pages → build.py
       <thead><tr><th scope="col">What you see</th><th scope="col">Where to look</th><th scope="col">How to fix it</th></tr></thead>
       <tbody>
         <tr><td>The cleaner changed something it shouldn’t (or missed something)</td><td>Findings names the rule. Turn rules off one at a time in Rules until the change goes away.</td><td>Save the snippet in <code>samples/</code>, write a failing test in <code>CleanerTests.cs</code>, fix the rule in <code>SlateHtmlCleaner.cs</code> and the same in <code>cleaner.js</code>, run the tests and parity.</td></tr>
-        <tr><td>A form looks wrong on Slate but right in this page’s preview</td><td>View Source on the Slate page: is <code>WSU build.xslt 3.0.29</code> there, and <code>/shared/build.css?v=</code> near the end of <code>&lt;head&gt;</code>? In the browser’s Inspector, which rule wins on the element?</td><td>Old version: save build.xslt/build.css again in the Branding Editor (and Publish Changes) and bump the version. A form’s own Custom Styles and Custom Scripts (in the form’s settings) can add rules of their own, like the red <code>*</code> and the “Save and Continue” button text found earlier: check there.</td></tr>
+        <tr><td>A form looks wrong on Slate but right in this page’s preview</td><td>View Source on the Slate page: is <code>WSU build.xslt 3.0.32</code> there, and <code>/shared/build.css?v=</code> near the end of <code>&lt;head&gt;</code>? In the browser’s Inspector, which rule wins on the element?</td><td>Old version: save build.xslt/build.css again in the Branding Editor (and Publish Changes) and bump the version. A form’s own Custom Styles and Custom Scripts (in the form’s settings) can add rules of their own, like the red <code>*</code> and the “Save and Continue” button text found earlier: check there.</td></tr>
         <tr><td>A form looks wrong everywhere</td><td>Inspector → the element → Styles: the rule shown is either from the WSU design system (CDN), Slate’s CSS, build.css, or a style typed into the field.</td><td>Typed style: Clean the field. build.css: change the rule (each has a comment saying why it’s there). Design system: leave it, that’s the official look.</td></tr>
         <tr><td>The bookmark’s buttons don’t appear</td><td>Was a field open when you clicked it? Console (Cmd+Option+K) for an error.</td><td>Open a field and click again; after a reload click again. An error mentioning CKEDITOR means Slate changed its editor.</td></tr>
         <tr><td>Clean in the bookmark gives a different result from this page</td><td>The bookmark’s settings (its install.html lists them) vs this page’s Rules.</td><td>Make a new install.html with the same rules; an old bookmark keeps old code and settings.</td></tr>
@@ -2346,11 +2411,30 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
   <p class="lead">The two files in Slate’s <b>Branding Editor</b> that make every Slate form and page look like WSU. <code>build.css</code> holds every style (how the forms look); <code>build.xslt</code> builds the page around it and links it.</p>
 
   <section aria-labelledby="br-what">
-    <h3 id="br-what">What 3.0.29 changes</h3>
+    <h3 id="br-what">What 3.0.32 changes</h3>
+    <ul>
+      <li><b>Buttons have space between them</b> (Submit Application and Save for Later on /apply/review), also when they stack on a phone. The reset the design system loads had removed Slate’s own spacing.</li>
+      <li><b>The warning links on the Review page are dark gray.</b> Slate’s default orange was 1.97:1 on white; AA needs 4.5:1.</li>
+      <li><b>Add Former Name on Profile loses the table lines.</b></li>
+    </ul>
+    <details class="tech"><summary>What 3.0.31 changed</summary>
+    <ul>
+      <li><b>The Admission Counselor box on /apply/status has one even margin.</b> The portal’s own CSS removes all cell padding and indents only paragraphs and h2 titles; this title is an h3, so it, the photo and the name sat on the edge.</li>
+      <li><b>The social icons below it lose the table lines.</b></li>
+    </ul>
+    </details>
+    <details class="tech"><summary>What 3.0.30 changed</summary>
+    <ul>
+      <li><b>The page footer no longer covers the bottom of a popup.</b> With the page scrolled to its end, the footer sat over the popup’s buttons. Same cause and fix as the page header in 3.0.24.</li>
+      <li><b>Drop-downs are as tall as text boxes,</b> and questions set side by side have space between them (Suffix beside Last name). Browsers draw a drop-down’s line of text taller, so it came out 59px next to 56.4px.</li>
+    </ul>
+    </details>
+    <details class="tech"><summary>What 3.0.29 changed</summary>
     <ul>
       <li><b>Tables with an Add link</b> (Add Institution, Add Course) use the look of the design system’s “lines” table: thin lines between rows, no vertical lines, no crimson bar, like the 1.x site. Slate puts the link in its own row, and the grid made that row look like an empty entry. Every other table keeps the full grid.</li>
       <li><b>Pointing at an entry shades its row light gray.</b> Slate turned all of its text red, which reads as an error. The entry’s link is crimson and underlined.</li>
     </ul>
+    </details>
     <details class="tech"><summary>What 3.0.27 changed</summary>
     <ul>
       <li><b>Date labels in popups match the other labels</b> (Dates Attended, Date of Graduation). Slate labels date fields with different markup; our rule for it covered pages but not popups.</li>
@@ -2417,7 +2501,7 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
     <ol>
       <li><b>build.css first.</b> In the Branding Editor open <code>build.css</code>, replace everything with the build.css below (on the <a href="#branding" data-goto="X">XSLT &amp; CSS</a> page), Save, then <b>Publish Changes</b>. Nothing links it until build.xslt is updated, so pages don’t change yet.</li>
       <li><b>Then build.xslt.</b> Replace it with the one from the same page, Save, <b>Publish Changes</b>.</li>
-      <li><b>Check a test page:</b> View Source shows <code>&lt;!-- WSU build.xslt 3.0.29 --&gt;</code> near the top and <code>/shared/build.css?v=3.0.29</code> near the end of the head; links are crimson and the font is Montserrat. Opening <code>/shared/build.css</code> shows our rules (Slate minifies it).</li>
+      <li><b>Check a test page:</b> View Source shows <code>&lt;!-- WSU build.xslt 3.0.32 --&gt;</code> near the top and <code>/shared/build.css?v=3.0.32</code> near the end of the head; links are crimson and the font is Montserrat. Opening <code>/shared/build.css</code> shows our rules (Slate minifies it).</li>
       <li><b>To undo:</b> paste back the previous build.xslt (3.0.18 has its CSS inside, so it works whatever build.css holds).</li>
       <li><b>Leave base.css alone.</b> It isn’t in the Branding Editor and doesn’t need changing.</li>
     </ol>
@@ -2436,7 +2520,7 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
   </section>
 
   <section aria-labelledby="br-xslt">
-    <h3 id="br-xslt">build.xslt <span class="ver">3.0.29</span></h3>
+    <h3 id="br-xslt">build.xslt <span class="ver">3.0.32</span></h3>
     <p><b>What it is:</b> the template Slate runs over every page it shows applicants (forms, the application, login, portals). It wraps Slate’s page in the official WSU header, footer and layout, loads the WSU design system and build.css, and makes a few fixes to Slate’s markup (required-field flags, headings, data tables, date labels). It doesn’t hold any styles: those are in build.css.</p>
     <p><b>Where it goes:</b> Slate’s Branding Editor, as <code>build.xslt</code>. Save it after build.css.</p>
     <details class="tech"><summary>The file’s own introduction (how it works, and what changed in each version)</summary><pre class="fileview" tabindex="0" aria-label="build.xslt introduction"><code><span class="c">&lt;!--</span>
@@ -2470,6 +2554,28 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
     3. A SHORT LIST OF CUSTOM RULES. Required-field marking, Slate's layout
        tables, Slate's modal host, and the a11y safety net. Everything else is
        official.
+
+  WHAT CHANGED IN 3.0.32
+    · Space between buttons (Submit Application and Save for Later on
+      /apply/review), side by side and when they stack on a phone.
+    · The warning links on /apply/review are dark gray. Slate's default orange
+      was 1.97:1 on white; AA needs 4.5:1.
+    · The Add Former Name box on Profile loses the design system's table lines.
+      All of these are in build.css. In build.xslt only the version changes.
+
+  WHAT CHANGED IN 3.0.31
+    · /apply/status: the title, photo and name in the Admission Counselor box
+      no longer sit on its edge, and the social icons lose the design system's
+      table lines. The rules are in build.css. In build.xslt only the version
+      changes.
+
+  WHAT CHANGED IN 3.0.30
+    · The page footer no longer covers the bottom of a popup (its buttons)
+      when the page is scrolled to the end. Same cause and fix as the header
+      in 3.0.24.
+    · Drop-downs are as tall as text boxes (Suffix beside Last name), and
+      questions set side by side have space between them.
+      All of these are in build.css. In build.xslt only the version changes.
 
   WHAT CHANGED IN 3.0.29
     · Tables with an "Add" link (Add Institution, Add Course) use the look of
@@ -2751,7 +2857,7 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
   ============================================================================
 --&gt;</code></pre></details>
     <h4 class="parts-h">Its parts, in order</h4>
-    <section class="part"><h4>Release version — bump on every publish</h4><p>Release version — bump on every publish. Written into &lt;head&gt; (3.0.16).</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Release version — bump on every publish: code"><code><span class="key">  &lt;xsl:variable name="brandVersion" select="'3.0.29'" /&gt;</span></code></pre></details></section><section class="part"><h4>Set this per section</h4><p>SET THIS PER SECTION. Copy this file for a new section, change the one line below, done. NOTE: fw:path() sees the PATH only, never the query string. A form reached as /register/?id=… matches none of the branches below and lands on $unit-name — which is why the page read "Admissions" until this was set.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Set this per section: code"><code>  &lt;xsl:variable name="unit-name"&gt;FutureCoug&lt;/xsl:variable&gt;</code></pre></details></section><section class="part"><h4>CONDITIONAL BRANDING via Slate's fw</h4><p>CONDITIONAL BRANDING via Slate's fw: functions. Path-specific overrides first, $unit-name as the default. Delete the xsl:choose entirely if every page should read the same.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="CONDITIONAL BRANDING via Slate's fw: code"><code>  &lt;xsl:variable name="bandTitle"&gt;
+    <section class="part"><h4>Release version — bump on every publish</h4><p>Release version — bump on every publish. Written into &lt;head&gt; (3.0.16).</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Release version — bump on every publish: code"><code><span class="key">  &lt;xsl:variable name="brandVersion" select="'3.0.32'" /&gt;</span></code></pre></details></section><section class="part"><h4>Set this per section</h4><p>SET THIS PER SECTION. Copy this file for a new section, change the one line below, done. NOTE: fw:path() sees the PATH only, never the query string. A form reached as /register/?id=… matches none of the branches below and lands on $unit-name — which is why the page read "Admissions" until this was set.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Set this per section: code"><code>  &lt;xsl:variable name="unit-name"&gt;FutureCoug&lt;/xsl:variable&gt;</code></pre></details></section><section class="part"><h4>CONDITIONAL BRANDING via Slate's fw</h4><p>CONDITIONAL BRANDING via Slate's fw: functions. Path-specific overrides first, $unit-name as the default. Delete the xsl:choose entirely if every page should read the same.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="CONDITIONAL BRANDING via Slate's fw: code"><code>  &lt;xsl:variable name="bandTitle"&gt;
     &lt;xsl:choose&gt;
       &lt;xsl:when test="contains(fw:path(), '/register/inquiry')"&gt;Request Information&lt;/xsl:when&gt;
       &lt;xsl:when test="contains(fw:path(), '/apply')"&gt;Apply&lt;/xsl:when&gt;
@@ -3064,11 +3170,11 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
   </section>
 
   <section aria-labelledby="br-css">
-    <h3 id="br-css">build.css <span class="ver">for 3.0.29</span></h3>
+    <h3 id="br-css">build.css <span class="ver">for 3.0.32</span></h3>
     <p><b>What it is:</b> every style rule for WSU’s Slate pages: a palette where each colour is written once under its official name, those colours handed to Slate’s own colour variables, then a short list of rules for the places where Slate’s CSS and the WSU design system collide. To change how forms look, change this file (then bump the version in build.xslt).</p>
     <p><b>Where it goes:</b> Slate’s Branding Editor, as <code>build.css</code> (replacing all of it). Save it first.</p>
     <details class="tech"><summary>The file’s own introduction</summary><pre class="fileview" tabindex="0" aria-label="build.css introduction"><code><span class="c">/* ============================================================================</span>
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.29 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.32 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -3202,7 +3308,8 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
 <span class="key">  --fw-success-accent:var(--slate-default--success-accent);          <span class="c">/* success border */</span></span>
 <span class="key">  --fw-success-background:var(--slate-default--success-background);  <span class="c">/* success background */</span></span>
 <span class="key">  --fw-error-background:var(--wsu-color--crimson-accent);    <span class="c">/* required/invalid question highlight after submit (body text on it is AAA) */</span></span>
-<span class="key">  --fw-warning-accent:var(--wsu-spine--yellow);              <span class="c">/* warning border */</span></span>
+<span class="key">  --fw-warning-text:var(--wsu-color--gray-85);               /* warning text, e.g. the links on /apply/review (3.0.32). Slate's default orange is 1.97:1 on white */
+  --fw-warning-accent:var(--wsu-spine--yellow);              <span class="c">/* warning border */</span></span>
 <span class="key">  --fw-warning-background:var(--slate-default--warning-background);  <span class="c">/* warning background */</span></span>
 <span class="key">  --fw-datepicker-text:var(--wsu-color--gray-70);            <span class="c">/* datepicker day/month text */</span></span>
 <span class="key">  --fw-datepicker-background-active:var(--wsu-color--crimson);  <span class="c">/* selected date */</span></span>
@@ -3265,7 +3372,7 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
 <span class="key">.dialog_host .dialog div.content :is(img,iframe,video){max-width:100%;}</span>
 <span class="key">.dialog_host .dialog div.content{overflow-wrap:break-word;}</span>
 <span class="key">.dialog_host .form_p &gt; .form_label,.dialog_host .form_responses{overflow-wrap:anywhere;}</span></code></pre></details></section><section class="part"><h4>Date labels in popups</h4><p>DATE LABELS IN POPUPS (3.0.27), e.g. Dates Attended and Date of Graduation. Slate labels a group of fields (month + year) with a div inside a fieldset, not a label element, and the design system only styles real labels, so these were larger and lighter than the rest. Same values as "Group question labels" below, which covers pages but not popups.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Date labels in popups: code"><code><span class="key">.dialog_host .form_question fieldset &gt; .form_label{font-size:.875rem;font-weight:600;line-height:1.5;}</span></code></pre></details></section><section class="part"><h4>Side-by-side fields in popups</h4><p>SIDE-BY-SIDE FIELDS IN POPUPS (3.0.24), e.g. GPA Scale and its hint in Add All Institutions. Slate puts the field in a floated column (45% wide) with the usual 150px label. The design system's larger text box no longer fitted, so it squeezed the label and sat left of the fields above it. The label keeps Slate's 150px and the box takes what is left.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Side-by-side fields in popups: code"><code><span class="key">.dialog_host .form_question.form_layout_table[style*="float"] &gt; .form_label{min-width:150px;}</span>
-<span class="key">.dialog_host .form_question.form_layout_table[style*="float"] &gt; .form_responses &gt; input[type="text"]{width:100%;}</span></code></pre></details></section><section class="part"><h4>Keep the page header behind popups</h4><p>KEEP THE PAGE HEADER BEHIND POPUPS (3.0.24). The design system puts both header bars at z-index 1030 and Slate opens popups at 1000, so on a short or zoomed window the header covered the popup's title and X. The header moves down, not the popup up: Slate places its autosuggest and date lists just above 1000, and they must stay on top of the popup.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Keep the page header behind popups: code"><code><span class="key">.wsu-header-unit,.wsu-header-global--style-system{z-index:990;}</span></code></pre></details></section><section class="part"><h4>The Close button was clipping its own label</h4><p>The Close button was clipping its own label.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="The Close button was clipping its own label: code"><code><span class="key">.dialog_host button{line-height:1.5;padding:.625rem 1.5rem;}</span></code></pre></details></section><section class="part"><h4>Slate's primary button in popups</h4><p>SLATE'S PRIMARY BUTTON IN POPUPS (3.0.5), e.g. "Create Application" in the "Let's Get Started" dialog. Slate paints every button's text with fw-body-text and its primary button background with fw-button-default-background, which we set to crimson above: dark gray on crimson, 1.1:1. Slate attaches dialogs to body, outside .wsu-content, so the WDS ".wsu-content button" rule never reaches them. This matches that rule: white on crimson (7.7:1), WDS crimson-light on hover (5.75:1). Without the hover rule Slate turns the button light gray (fw-dialog-header) under white text.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Slate's primary button in popups: code"><code><span class="key">button.default,input[type="button"].default,input[type="submit"].default,ul.action a.default{color:var(--wsu-color--white);}</span>
+<span class="key">.dialog_host .form_question.form_layout_table[style*="float"] &gt; .form_responses &gt; input[type="text"]{width:100%;}</span></code></pre></details></section><section class="part"><h4>Keep the page header and footer behind popups</h4><p>KEEP THE PAGE HEADER AND FOOTER BEHIND POPUPS (3.0.24). The design system puts both header bars at z-index 1030 and Slate opens popups at 1000, so on a short or zoomed window the header covered the popup's title and X. The header moves down, not the popup up: Slate places its autosuggest and date lists just above 1000, and they must stay on top of the popup. 3.0.30: the footer too (1020). Near the end of a page it covered the popup's buttons.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Keep the page header and footer behind popups: code"><code><span class="key">.wsu-header-unit,.wsu-header-global--style-system,.wsu-footer-global{z-index:990;}</span></code></pre></details></section><section class="part"><h4>The Close button was clipping its own label</h4><p>The Close button was clipping its own label.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="The Close button was clipping its own label: code"><code><span class="key">.dialog_host button{line-height:1.5;padding:.625rem 1.5rem;}</span></code></pre></details></section><section class="part"><h4>Slate's primary button in popups</h4><p>SLATE'S PRIMARY BUTTON IN POPUPS (3.0.5), e.g. "Create Application" in the "Let's Get Started" dialog. Slate paints every button's text with fw-body-text and its primary button background with fw-button-default-background, which we set to crimson above: dark gray on crimson, 1.1:1. Slate attaches dialogs to body, outside .wsu-content, so the WDS ".wsu-content button" rule never reaches them. This matches that rule: white on crimson (7.7:1), WDS crimson-light on hover (5.75:1). Without the hover rule Slate turns the button light gray (fw-dialog-header) under white text.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Slate's primary button in popups: code"><code><span class="key">button.default,input[type="button"].default,input[type="submit"].default,ul.action a.default{color:var(--wsu-color--white);}</span>
 <span class="key">.wsu-content ul.action a.default:link,.wsu-content ul.action a.default:visited{color:var(--wsu-color--white) !important;}</span>
 .no-touch button.default:hover,.no-touch button.default:focus,
 .no-touch input[type="button"].default:hover,.no-touch input[type="submit"].default:hover,
@@ -3285,7 +3392,12 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
 <span class="key">.wsu-content table.table &gt; * &gt; tr &gt; td &gt; img[height="16"][width="16"]{max-width:none;width:16px;height:16px;margin:0;vertical-align:middle;}</span></code></pre></details></section><section class="part"><h4>Tables with an Add link</h4><p>TABLES WITH AN "ADD" LINK (3.0.29), e.g. Add Institution and Add Course on Educational Background. Slate puts the link in a row of its own between the headings and the entries, and the design system's grid boxed that row in, so it looked like an empty entry. These tables use the look of the design system's own "lines" table (.wsu-table--style-lines: thin gray lines between rows, no vertical lines, no crimson bar), which is also how the 1.x site looks. Written here rather than added as a class in build.xslt, so it also holds when Slate redraws the table after a popup is saved. Keyed on Slate's own class for the link (widget_add); every other table keeps the full grid.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Tables with an Add link: code"><code><span class="key">.wsu-content table:has(a.widget_add){border-top:1px solid var(--wsu-color--gray-15);}</span>
 <span class="key">.wsu-content table:has(a.widget_add) &gt; * &gt; tr &gt; th,.wsu-content table:has(a.widget_add) &gt; * &gt; tr &gt; td{border:0;border-bottom:1px solid var(--wsu-color--gray-15);}</span></code></pre></details></section><section class="part"><h4>Pointing at an entry in those tables</h4><p>Mouse or keyboard on an entry: Slate turns every word in the row red, which reads as an error. The row gets the design system's light gray instead, and only its link is crimson and underlined. !important because Slate's is.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Pointing at an entry in those tables: code"><code><span class="key">.wsu-content table:has(a.widget_add) &gt; tbody &gt; tr:is(.hover,:focus-within) &gt; td{background-color:var(--wsu-color--gray-5);}</span>
 <span class="key">.wsu-content table:has(a.widget_add) &gt; tbody &gt; tr:is(.hover,:focus-within) &gt; td,.wsu-content table:has(a.widget_add) &gt; tbody &gt; tr:is(.hover,:focus-within) &gt; td *{color:var(--wsu-color--gray-85) !important;}</span>
-<span class="key">.wsu-content table:has(a.widget_add) &gt; tbody &gt; tr:is(.hover,:focus-within) &gt; td a{color:var(--wsu-color--crimson) !important;text-decoration:underline;}</span></code></pre></details></section><section class="part"><h4>Accessibility</h4><p>============ ACCESSIBILITY (AAA-oriented, structural only) ============ No WDS colors are overridden here -- the design-system palette ships as-is (per WSU standards). These rules are semantics/visibility helpers only; every colour used is a palette variable (--wsu-color--*).</p></section><section class="part"><h4>A11Y - visible REAL labels for multi-part date selects</h4><p>A11Y - visible REAL labels for multi-part date selects (Month/Day/Year). Slate gives those selects an aria-label only; the transform below turns each into a proper visible label element and drops the now-redundant aria-label. gray-70 on white is AAA.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="A11Y - visible REAL labels for multi-part date selects: code"><code><span class="key">.wsu-content .wsu-subfield{display:inline-flex;flex-direction:column;vertical-align:top;margin-right:.75rem;}</span>
+<span class="key">.wsu-content table:has(a.widget_add) &gt; tbody &gt; tr:is(.hover,:focus-within) &gt; td a{color:var(--wsu-color--crimson) !important;text-decoration:underline;}</span></code></pre></details></section><section class="part"><h4>Drop-downs as tall as text boxes</h4><p>DROP-DOWNS AS TALL AS TEXT BOXES (3.0.30), e.g. Suffix beside Last name on Profile. Same font and padding, but browsers give a drop-down a taller line of text and ignore line-height on it, so it came out 59px next to a 56.4px text box. The height is spelled out instead: the design system's 1.125rem padding twice, the text box's 1.15 line and the two borders.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Drop-downs as tall as text boxes: code"><code><span class="key">.wsu-content .form_question select:not([multiple]),.dialog_host .form_question select:not([multiple]){height:calc(2.25rem + 1.15em + 2px);}</span></code></pre></details></section><section class="part"><h4>Questions set side by side</h4><p>Questions set side by side in Slate (two at 50%) had no space between them. 1.125rem is $wsu-spacing--small. Phones stack them, so not there.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Questions set side by side: code"><code><span class="key">@media (min-width:737px){</span>
+<span class="key">  .wsu-content .form_question.form_layout_stacked[style*="float: left"]:not([style*="100%"]){box-sizing:border-box;padding-right:1.125rem;}</span>
+}</code></pre></details></section><section class="part"><h4>Admission Counselor box</h4><p>ADMISSION COUNSELOR BOX on /apply/status (3.0.31). The portal's own CSS sets every cell's padding to 0 and then indents only p and h2, but the box's title is an h3, so the title, photo and name sat on the edge of the dark box. The box gets one margin for everything instead: 1.5rem and .6875rem are $wsu-spacing--medium and --xxsmall; the 3rem at the bottom is the portal's own, for the cut corner. !important because the portal's is.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Admission Counselor box: code"><code><span class="key">.wsu-content .wsu-fc-portal-admissions-counselor{padding:1.5rem 1.5rem 3rem;}</span>
+<span class="key">.wsu-content .wsu-fc-portal-admissions-counselor p{margin-left:0 !important;margin-right:0 !important;}</span>
+<span class="key">.wsu-content .wsu-fc-portal-admissions-counselor img{display:block;margin-bottom:.6875rem;}</span></code></pre></details></section><section class="part"><h4>Social icons on the status page</h4><p>SOCIAL ICONS on the same page (3.0.31). They are laid out with tables that Slate doesn't mark as layout, so the design system drew its crimson bar and grid around every icon. Keyed on the class the portal gives them.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Social icons on the status page: code"><code><span class="key">.wsu-content table.socialshare-innertable,.wsu-content table:has(&gt; tbody &gt; tr &gt; td &gt; table.socialshare-innertable){border:0;margin-bottom:0;}</span>
+<span class="key">.wsu-content table.socialshare-innertable &gt; tbody &gt; tr &gt; td,.wsu-content table:has(&gt; tbody &gt; tr &gt; td &gt; table.socialshare-innertable) &gt; tbody &gt; tr &gt; td{border:0;}</span></code></pre></details></section><section class="part"><h4>Space between buttons</h4><p>SPACE BETWEEN BUTTONS (3.0.32), e.g. Submit Application and Save for Later on /apply/review. Slate puts 10px between them, but the reset the design system loads sets every button's margin to 0, so they touched, and on phones they stacked with no space. 1.125rem is $wsu-spacing--small.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Space between buttons: code"><code><span class="key">.wsu-content div.action{display:flex;flex-wrap:wrap;gap:1.125rem;}</span></code></pre></details></section><section class="part"><h4>Add another groups</h4><p>"ADD ANOTHER" GROUPS (3.0.32), e.g. Add Former Name on Profile. Slate lays these out with a table it doesn't mark as layout, so the design system boxed the link in with its crimson bar and lines.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="Add another groups: code"><code><span class="key">.wsu-content table[id^="replicate_table"],.wsu-content table[id^="replicate_table"] &gt; * &gt; tr &gt; th,.wsu-content table[id^="replicate_table"] &gt; * &gt; tr &gt; td{border:0;}</span></code></pre></details></section><section class="part"><h4>Accessibility</h4><p>============ ACCESSIBILITY (AAA-oriented, structural only) ============ No WDS colors are overridden here -- the design-system palette ships as-is (per WSU standards). These rules are semantics/visibility helpers only; every colour used is a palette variable (--wsu-color--*).</p></section><section class="part"><h4>A11Y - visible REAL labels for multi-part date selects</h4><p>A11Y - visible REAL labels for multi-part date selects (Month/Day/Year). Slate gives those selects an aria-label only; the transform below turns each into a proper visible label element and drops the now-redundant aria-label. gray-70 on white is AAA.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="A11Y - visible REAL labels for multi-part date selects: code"><code><span class="key">.wsu-content .wsu-subfield{display:inline-flex;flex-direction:column;vertical-align:top;margin-right:.75rem;}</span>
 <span class="key">.wsu-content .wsu-subfield__label{font-size:.8rem;font-weight:600;color:var(--wsu-color--gray-70);margin-bottom:.2em;}</span></code></pre></details></section><section class="part"><h4>A11Y -- visible keyboard focus indicator</h4><p>A11Y -- visible keyboard focus indicator (2.4.7 / focus-appearance). Crimson is a WDS token; this is an additive safety net over the bundle.</p><details class="tech"><summary>Technical detail: the code</summary><pre class="fileview" tabindex="0" aria-label="A11Y -- visible keyboard focus indicator: code"><code>.wsu-content a:focus-visible,.wsu-content button:focus-visible,
 .wsu-content input:focus-visible,.wsu-content select:focus-visible,
 <span class="key">.wsu-content textarea:focus-visible,.wsu-skip-to-main:focus-visible{</span>
@@ -3313,7 +3425,7 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
 
   <article class="faq" data-tags="slate deploy xslt">
     <h3>After deploying, the links are blue and the font is Arial</h3>
-    <p>The page is getting Slate’s plain built-in stylesheet last instead of ours. That happened with build.xslt 3.0.19, which linked <code>/shared/base.css</code>. Use build.xslt <b>3.0.20 or later</b> (3.0.29 is current), which links <code>/shared/build.css</code> (the stylesheet in the Branding Editor).</p>
+    <p>The page is getting Slate’s plain built-in stylesheet last instead of ours. That happened with build.xslt 3.0.19, which linked <code>/shared/base.css</code>. Use build.xslt <b>3.0.20 or later</b> (3.0.32 is current), which links <code>/shared/build.css</code> (the stylesheet in the Branding Editor).</p>
     <details class="tech"><summary>Technical detail</summary>
       <p><code>/shared/base.css</code> is Slate’s own platform file (Arial 12px, blue links). It isn’t in the Branding Editor, and Publish Changes only updates <code>build.xslt</code>, <code>build.css</code> and <code>build-fonts.css</code>. Slate adds base.css at the top of every page, where it’s harmless; linking it again at the end made its rules win. Check View Source: you should see <code>/shared/build.css?v=3.0.20</code> near the end of the head, and opening that address should show our rules (Slate minifies them).</p></details>
   </article>
@@ -3322,7 +3434,7 @@ python3 standalone/build.py &lt;assets folder&gt; &lt;a Slate page run through b
     <h3>I published, but the page still shows the old version</h3>
     <p>Give it a few minutes and reload. Slate rolls a published branding out gradually, and a signed-in session can stay on a server that hasn’t updated yet. Signing out and in, or a private window, usually gets the new one sooner.</p>
     <details class="tech"><summary>Technical detail</summary>
-      <p>View Source shows which build.xslt rendered the page: <code>&lt;!--WSU build.xslt 3.0.29--&gt;</code> and <code>&lt;meta name="wsu-build-xslt-version"&gt;</code> near the top of the head. On wst-2, anonymous requests got 3.0.20 while a signed-in, impersonating session still got 3.0.19 for several minutes. The pages themselves are sent with <code>no-store</code>, so the browser isn’t the cause.</p></details>
+      <p>View Source shows which build.xslt rendered the page: <code>&lt;!--WSU build.xslt 3.0.32--&gt;</code> and <code>&lt;meta name="wsu-build-xslt-version"&gt;</code> near the top of the head. On wst-2, anonymous requests got 3.0.20 while a signed-in, impersonating session still got 3.0.19 for several minutes. The pages themselves are sent with <code>no-store</code>, so the browser isn’t the cause.</p></details>
   </article>
 
   <article class="faq" data-tags="slate deploy css">
@@ -3674,7 +3786,7 @@ $("button.form_button_submit").text('Save and Continue');  // only the form's su
     <h3 id="g-check">Two-minute review of a form page</h3>
     <ol class="check">
       <li>Clean it: Findings shows no Fixed items left and you’ve read every Review item.</li>
-      <li>View Source on the test page shows <code>WSU build.xslt 3.0.29</code> and <code>/shared/build.css?v=3.0.29</code>.</li>
+      <li>View Source on the test page shows <code>WSU build.xslt 3.0.32</code> and <code>/shared/build.css?v=3.0.32</code>.</li>
       <li>No inline styles, <code>&lt;font&gt;</code>, typed bullets, <code>&lt;br&gt;&lt;br&gt;</code> or nbsp spacers remain (the cleaner reports them).</li>
       <li>Headings go h2, h3 in order; no bold paragraph is doing a heading’s job.</li>
       <li>Body text is left-aligned, in Montserrat, at the design system’s size.</li>
@@ -11289,7 +11401,7 @@ body{background-color:var(--cFFFFFFFF,#fff);color:var(--c000000FF,#000);margin:0
 @media only screen and (max-width:736px){#side{min-height:0!important;margin-bottom:1em;}div#menu>ul{display:none;}table.sidebar{display:block;}table.sidebar>tbody>tr>td{display:block;}table.sidebar>tbody>tr>th{display:block;}table.plain,table.plain>tbody,table.plain>tbody>tr{display:block;width:100%;}table.plain>tbody>tr>th{display:block;font-weight:bold;background:var(--cCCCCCCFF,#ccc);padding:2px;}table.plain>tbody>tr>td{display:block;}table.fixed,table.fixed>tbody,table.fixed>tbody>tr{display:block;margin:0;}table.fixed>tbody>tr>td{display:block;margin:0 -10px 15px -10px;padding:10px!important;text-align:left;}table.table,table.table thead,table.table tbody,table.table tr,table.table th,table.table td{background:none;clear:both;display:block;}table.table>thead>tr.column{display:none;}table.table td:before{clear:left;display:block;float:left;margin-left:-115px;padding:0 5px;text-align:left;width:110px;box-sizing:border-box;}table.table td{border-width:0!important;display:block;max-width:100%!important;padding:2px 5px 2px 115px!important;text-align:left!important;word-wrap:break-word;box-sizing:border-box;}#side,#side>#menu,#main{width:100%!important;}body.progress_dialog_0 #page{display:none;}body.progress #page{overflow:hidden;height:100%;}.progress_div{position:fixed!important;top:0;left:0;width:100%;height:100%;}.progress_box{margin-top:25px;position:fixed!important;top:0;left:50%;}.progress_dialog_div{display:none;}.dialog_host{height:auto;width:100%;top:0!important;position:relative;}.dialog_host .dialog{box-shadow:none!important;height:100%;width:100%!important;}.dialog_host>.dialog>*{max-width:100%;}.dialog_host>.dialog .content{height:auto!important;}.dialog_inactive{display:none;}}
 
           /* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.29 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.32 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -11423,6 +11535,7 @@ body{background-color:var(--cFFFFFFFF,#fff);color:var(--c000000FF,#000);margin:0
   --fw-success-accent:var(--slate-default--success-accent);          /* success border */
   --fw-success-background:var(--slate-default--success-background);  /* success background */
   --fw-error-background:var(--wsu-color--crimson-accent);    /* required/invalid question highlight after submit (body text on it is AAA) */
+  --fw-warning-text:var(--wsu-color--gray-85);               /* warning text, e.g. the links on /apply/review (3.0.32). Slate's default orange is 1.97:1 on white */
   --fw-warning-accent:var(--wsu-spine--yellow);              /* warning border */
   --fw-warning-background:var(--slate-default--warning-background);  /* warning background */
   --fw-datepicker-text:var(--wsu-color--gray-70);            /* datepicker day/month text */
@@ -11615,12 +11728,14 @@ html :where(.wsu-content) a.wsu-button{color:var(--wsu-color--white);}
    above it. The label keeps Slate's 150px and the box takes what is left. */
 .dialog_host .form_question.form_layout_table[style*="float"] > .form_label{min-width:150px;}
 .dialog_host .form_question.form_layout_table[style*="float"] > .form_responses > input[type="text"]{width:100%;}
-/* KEEP THE PAGE HEADER BEHIND POPUPS (3.0.24). The design system puts
+/* KEEP THE PAGE HEADER AND FOOTER BEHIND POPUPS (3.0.24). The design system puts
    both header bars at z-index 1030 and Slate opens popups at 1000, so on a
    short or zoomed window the header covered the popup's title and X.
    The header moves down, not the popup up: Slate places its autosuggest
-   and date lists just above 1000, and they must stay on top of the popup. */
-.wsu-header-unit,.wsu-header-global--style-system{z-index:990;}
+   and date lists just above 1000, and they must stay on top of the popup.
+   3.0.30: the footer too (1020). Near the end of a page it covered the
+   popup's buttons. */
+.wsu-header-unit,.wsu-header-global--style-system,.wsu-footer-global{z-index:990;}
 /* The Close button was clipping its own label. */
 .dialog_host button{line-height:1.5;padding:.625rem 1.5rem;}
 
@@ -11726,6 +11841,43 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
 .wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td{background-color:var(--wsu-color--gray-5);}
 .wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td,.wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td *{color:var(--wsu-color--gray-85) !important;}
 .wsu-content table:has(a.widget_add) > tbody > tr:is(.hover,:focus-within) > td a{color:var(--wsu-color--crimson) !important;text-decoration:underline;}
+
+/* DROP-DOWNS AS TALL AS TEXT BOXES (3.0.30), e.g. Suffix beside Last name on
+   Profile. Same font and padding, but browsers give a drop-down a taller
+   line of text and ignore line-height on it, so it came out 59px next to a
+   56.4px text box. The height is spelled out instead: the design system's
+   1.125rem padding twice, the text box's 1.15 line and the two borders. */
+.wsu-content .form_question select:not([multiple]),.dialog_host .form_question select:not([multiple]){height:calc(2.25rem + 1.15em + 2px);}
+/* Questions set side by side in Slate (two at 50%) had no space between them.
+   1.125rem is $wsu-spacing--small. Phones stack them, so not there. */
+@media (min-width:737px){
+  .wsu-content .form_question.form_layout_stacked[style*="float: left"]:not([style*="100%"]){box-sizing:border-box;padding-right:1.125rem;}
+}
+
+/* ADMISSION COUNSELOR BOX on /apply/status (3.0.31). The portal's own CSS sets
+   every cell's padding to 0 and then indents only p and h2, but the box's
+   title is an h3, so the title, photo and name sat on the edge of the dark
+   box. The box gets one margin for everything instead: 1.5rem and .6875rem
+   are $wsu-spacing--medium and --xxsmall; the 3rem at the bottom is the
+   portal's own, for the cut corner. !important because the portal's is. */
+.wsu-content .wsu-fc-portal-admissions-counselor{padding:1.5rem 1.5rem 3rem;}
+.wsu-content .wsu-fc-portal-admissions-counselor p{margin-left:0 !important;margin-right:0 !important;}
+.wsu-content .wsu-fc-portal-admissions-counselor img{display:block;margin-bottom:.6875rem;}
+/* SOCIAL ICONS on the same page (3.0.31). They are laid out with tables that
+   Slate doesn't mark as layout, so the design system drew its crimson bar and
+   grid around every icon. Keyed on the class the portal gives them. */
+.wsu-content table.socialshare-innertable,.wsu-content table:has(> tbody > tr > td > table.socialshare-innertable){border:0;margin-bottom:0;}
+.wsu-content table.socialshare-innertable > tbody > tr > td,.wsu-content table:has(> tbody > tr > td > table.socialshare-innertable) > tbody > tr > td{border:0;}
+
+/* SPACE BETWEEN BUTTONS (3.0.32), e.g. Submit Application and Save for Later
+   on /apply/review. Slate puts 10px between them, but the reset the design
+   system loads sets every button's margin to 0, so they touched, and on
+   phones they stacked with no space. 1.125rem is $wsu-spacing--small. */
+.wsu-content div.action{display:flex;flex-wrap:wrap;gap:1.125rem;}
+/* "ADD ANOTHER" GROUPS (3.0.32), e.g. Add Former Name on Profile. Slate lays
+   these out with a table it doesn't mark as layout, so the design system
+   boxed the link in with its crimson bar and lines. */
+.wsu-content table[id^="replicate_table"],.wsu-content table[id^="replicate_table"] > * > tr > th,.wsu-content table[id^="replicate_table"] > * > tr > td{border:0;}
 
 /* ============ ACCESSIBILITY (AAA-oriented, structural only) ============
    No WDS colors are overridden here -- the design-system palette ships as-is

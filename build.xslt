@@ -31,6 +31,28 @@
        tables, Slate's modal host, and the a11y safety net. Everything else is
        official.
 
+  WHAT CHANGED IN 3.0.32
+    · Space between buttons (Submit Application and Save for Later on
+      /apply/review), side by side and when they stack on a phone.
+    · The warning links on /apply/review are dark gray. Slate's default orange
+      was 1.97:1 on white; AA needs 4.5:1.
+    · The Add Former Name box on Profile loses the design system's table lines.
+      All of these are in build.css. In build.xslt only the version changes.
+
+  WHAT CHANGED IN 3.0.31
+    · /apply/status: the title, photo and name in the Admission Counselor box
+      no longer sit on its edge, and the social icons lose the design system's
+      table lines. The rules are in build.css. In build.xslt only the version
+      changes.
+
+  WHAT CHANGED IN 3.0.30
+    · The page footer no longer covers the bottom of a popup (its buttons)
+      when the page is scrolled to the end. Same cause and fix as the header
+      in 3.0.24.
+    · Drop-downs are as tall as text boxes (Suffix beside Last name), and
+      questions set side by side have space between them.
+      All of these are in build.css. In build.xslt only the version changes.
+
   WHAT CHANGED IN 3.0.29
     · Tables with an "Add" link (Add Institution, Add Course) use the look of
       the design system's "lines" table: thin lines between rows, no vertical
@@ -314,7 +336,7 @@
      fw:* functions in this transform, e.g. fw:year() for the copyright year. -->
 <xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:fw="http://technolutions.com/framework" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" exclude-result-prefixes="xhtml fw">
   <!-- Release version — bump on every publish. Written into <head> (3.0.16). -->
-  <xsl:variable name="brandVersion" select="'3.0.29'" />
+  <xsl:variable name="brandVersion" select="'3.0.32'" />
   <!-- ============================================================
        SET THIS PER SECTION. Copy this file for a new section, change the
        one line below, done.
