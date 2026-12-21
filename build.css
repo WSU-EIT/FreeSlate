@@ -1,5 +1,5 @@
 /* ============================================================================
-   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.33 and later)
+   WSU Slate branding  -  build.css  (goes with build.xslt 3.0.34 and later)
    ============================================================================
    This file is how WSU's Slate forms and pages look. Edit it in Slate's
    Branding Editor (the file named build.css; Slate serves it as
@@ -19,7 +19,7 @@
      away. Without the bump, people who visited recently can see the old
      styles for up to a day (Slate lets browsers keep /shared/ files 24 hours).
 
-   WHAT IS IN HERE/Users/pepkad/repo/FreeSlate/build.xslt
+   WHAT IS IN HERE
      1. The palette: every colour this file uses, each defined once, named
         after its official source. It is the ONLY place a colour value is
         written. Everything below it says var(--name).
@@ -89,7 +89,8 @@
 
   /* WSU SPINE 2 (WSU's web framework before the design system)
 
-       The design system has no yellow. This is the Spine's, from
+       The design system has no warning colour. Its one yellow, goldfinch
+       (#f3e700), is a decoration colour. This is the Spine's, from
        https://repo.wsu.edu/spine/2/spine.min.css (.yellow-back, .yellow-text). */
 
   --wsu-spine--yellow:#c69214;
@@ -362,6 +363,9 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
 .wsu-content button,.wsu-content input[type="button"],.wsu-content input[type="submit"],.wsu-content input[type="reset"],
 .dialog_host button{font-family:Montserrat,sans-serif !important;}
 .wsu-content input,.wsu-content select,.wsu-content textarea{font-family:inherit;}
+/* POPUP FIELDS TOO (3.0.34). 3.0.8 covered popup buttons but missed the
+   fields, so what people typed in a popup showed in Slate's Arial. */
+.dialog_host input,.dialog_host select,.dialog_host textarea{font-family:inherit;}
 
 /* ============ PORTED FROM THE 2021 SLATE OVERRIDES (3.0.6) ============
    The WSU web team's /shared/web-design-system-overrides.css did these
@@ -402,10 +406,11 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
 /* Event date calendars. Old file was the only thing coloring available
    and unavailable dates; without it both looked identical. Retired
    Spine crimson updated to the design system crimson; white date text
-   so it reads on the fill (7.7:1). Unavailable crimson on gray-20 is
-   4.8:1. */
+   so it reads on the fill (7.7:1). 3.0.34: unavailable dates are gray-70.
+   Slate forces their text white, which was 1.6:1 on the gray-20 used
+   before; on gray-70 it is 8.6:1. */
 .ui-datepicker-calendar .available,.calendar_legend.available{background-color:var(--wsu-color--crimson);}
-.ui-datepicker-calendar .unavailable,.calendar_legend.unavailable{background-color:var(--wsu-color--gray-20);}
+.ui-datepicker-calendar .unavailable,.calendar_legend.unavailable{background-color:var(--wsu-color--gray-70);}
 .wsu-content .ui-datepicker-calendar .available a:link,.wsu-content .ui-datepicker-calendar .available a:visited,.ui-datepicker-calendar .available a{color:var(--wsu-color--white) !important;}
 
 /* STATUS ICONS IN SLATE'S CHECKLIST TABLES (3.0.23), e.g. the green
@@ -479,6 +484,37 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
    boxed the link in with its crimson bar and lines. */
 .wsu-content table[id^="replicate_table"],.wsu-content table[id^="replicate_table"] > * > tr > th,.wsu-content table[id^="replicate_table"] > * > tr > td{border:0;}
 
+/* TABLES USED ONLY FOR SPACING (3.0.34), e.g. "First-time users" on
+   /portal/apply. Same problem as the login page: the design system drew its
+   crimson bar and grid around two links. Slate's own data tables carry a class
+   (table, sortable) and data tables have heading cells, so a table with
+   neither is there for layout. 1.x showed these without lines too. */
+.wsu-content table[class="wsu-table"]:not(:has(th)),.wsu-content table[class="wsu-table"]:not(:has(th)) > * > tr > td{border:0;}
+
+/* SPACE BETWEEN ADDRESS FIELDS (3.0.34). The web team's 2021 Slate file put
+   space under every answer; that was lost when the file was dropped, so
+   Street, State and Postal Code touched the box above. .6875rem is
+   $wsu-spacing--xxsmall: less than between questions, so the address still
+   reads as one group. */
+.form_address > fieldset > div:not(.form_label) + div{margin-top:.6875rem;}
+.form_address > fieldset textarea{vertical-align:top;}
+
+/* "(REQUIRED)" IN POPUPS (3.0.34). build.xslt adds the word to pages, but
+   Slate loads popups later, so they had no marker. Same word and same look as
+   .wsu-required-flag above. Skipped on blank labels and on labels that
+   already carry the word. */
+.dialog_host .form_question[data-required="1"] > .form_label:not(:empty,:has(.wsu-required-flag))::after,
+.dialog_host .form_question[data-required="1"] > fieldset > .form_label:not(:empty,:has(.wsu-required-flag))::after{content:"(Required)";font-style:italic;font-weight:400;font-size:13.008px;color:var(--gravityforms--required);margin-left:.35em;}
+
+/* NO TAPPING THROUGH TO THE PAGE ON PHONES (3.0.34). Slate covers the page with
+   a layer while a popup is open, but its phone stylesheet removes it because
+   its own phone popups fill the screen. Ours leave the page showing around
+   them, so a near miss could follow a link and lose what was typed. The
+   layer is back, invisible: .dialog_host already draws the shade. */
+@media only screen and (max-width:736px){
+  .progress_dialog_div{display:block;opacity:0;}
+}
+
 /* ============ ACCESSIBILITY (AAA-oriented, structural only) ============
    No WDS colors are overridden here -- the design-system palette ships as-is
    (per WSU standards). These rules are semantics/visibility helpers only;
@@ -496,6 +532,12 @@ button.default,input[type="button"].default,input[type="submit"].default,ul.acti
 .wsu-content a:focus-visible,.wsu-content button:focus-visible,
 .wsu-content input:focus-visible,.wsu-content select:focus-visible,
 .wsu-content textarea:focus-visible,.wsu-skip-to-main:focus-visible{
+  outline:3px solid var(--wsu-color--crimson);outline-offset:2px;
+}
+/* 3.0.34: the same outline in popups, which are outside .wsu-content. */
+.dialog_host a:focus-visible,.dialog_host button:focus-visible,
+.dialog_host input:focus-visible,.dialog_host select:focus-visible,
+.dialog_host textarea:focus-visible,.dialog_host .dialog_close:focus-visible{
   outline:3px solid var(--wsu-color--crimson);outline-offset:2px;
 }
 

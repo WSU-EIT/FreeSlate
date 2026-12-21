@@ -28,8 +28,21 @@
        Custom Color Replacement. The catalog of every hook is slate.html in the kit.
 
     3. A SHORT LIST OF CUSTOM RULES. Required-field marking, Slate's layout
-       tables, Slate's modal host, and the a11y safety net. Everything else is
-       official.
+       tables, Slate's popups, and the a11y safety net. The popup look is ours:
+       the design system's own popup (wsu-modal) was made for site search.
+
+  WHAT CHANGED IN 3.0.34
+    · Corrections only. Nothing from 3.0.24 to 3.0.33 is undone.
+    · Popups: typed text is Montserrat instead of Slate's Arial, required
+      fields say "(Required)", and the keyboard outline matches the pages.
+    · Phones: tapping beside a popup no longer reaches the page behind it.
+    · Address fields have space between them again.
+    · The links under "First-time users" on /portal/apply lose the design
+      system's table lines, as on the login page.
+    · Unavailable dates in event calendars are readable (gray 70).
+    · In build.xslt: "(Required)" is also added to the hidden legend of date
+      and address questions, which is the name screen readers announce. The
+      rest is in build.css.
 
   WHAT CHANGED IN 3.0.33
     · Letters with a tail (the g in Washington) are no longer cut off in
@@ -342,7 +355,7 @@
      fw:* functions in this transform, e.g. fw:year() for the copyright year. -->
 <xsl:stylesheet version="1.0" xmlns="http://www.w3.org/1999/xhtml" xmlns:fw="http://technolutions.com/framework" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" exclude-result-prefixes="xhtml fw">
   <!-- Release version — bump on every publish. Written into <head> (3.0.16). -->
-  <xsl:variable name="brandVersion" select="'3.0.33'" />
+  <xsl:variable name="brandVersion" select="'3.0.34'" />
   <!-- ============================================================
        SET THIS PER SECTION. Copy this file for a new section, change the
        one line below, done.
@@ -726,6 +739,19 @@
           <span class="wsu-required-flag">(Required)</span>
         </xsl:otherwise>
       </xsl:choose>
+    </xsl:copy>
+  </xsl:template>
+  <!-- 3.0.34: date and address questions also carry a hidden legend with the
+       same text. That legend names the group for screen readers, so it gets
+       the word too. The visible label above is unchanged. -->
+  <!-- C#:
+         if (el.Name == "legend" && el.Parent?.Name == "fieldset" && IsRequiredQuestion(el.Parent.Parent))
+             return new XElement("legend", el.Attributes(), el.Nodes().Select(Visit), " (Required)");
+  -->
+  <xsl:template match="xhtml:fieldset[parent::xhtml:*[contains(concat(' ', normalize-space(@class), ' '), ' form_question ')][@data-required='1']]/xhtml:legend">
+    <xsl:copy>
+      <xsl:apply-templates select="@* | node()" />
+      <xsl:text> (Required)</xsl:text>
     </xsl:copy>
   </xsl:template>
   <!-- ============================================================
